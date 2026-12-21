@@ -1,9 +1,9 @@
 # 🖼️ Python 互動式影像處理與 YOLO 視覺實驗室
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/你的GitHub帳號/你的倉庫名稱/blob/main/你的筆記本檔名.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Jbejbejbejbejbe/C113196116/blob/main/C113196116 楊若莛 數位影像處理 期末作業.ipynb)
 
-* **專案儲存庫（GitHub）**：`https://github.com/你的GitHub帳號/你的倉庫名稱`
-* **線上展示 / 專案網頁（GitHub Pages）**：`https://你的GitHub帳號.github.io/你的倉庫名稱/`
+* **專案儲存庫（GitHub）**：`https://github.com/Jbejbejbejbejbe/C113196116`
+* **線上展示 / 專案網頁（GitHub Pages）**：`https://Jbejbejbejbejbe.github.io/C113196116/`
 
 這是一個基於 **Python**、**Gradio**、**OpenCV** 與 **Ultralytics YOLOv8** 打造的互動式影像處理小網站，專為在 **Google Colab** 環境中快速部署與操作而設計。介面整合了基礎影像處理、濾波特徵提取、物件偵測以及趣味局部發光特效，並支援即時參數調整、錯誤防呆提示與結果圖片下載。
 
@@ -12,7 +12,7 @@
 ## 📁 專案檔案結構
 
 ```text
-├── 你的筆記本檔名.ipynb   # Google Colab 完整可執行程式碼
+├── C113196116 楊若莛 數位影像處理 期末作業.ipynb   # Google Colab 完整可執行程式碼
 ├── requirements.txt       # Python 相依套件清單
 └── README.md              # 專案說明文件
 ```
