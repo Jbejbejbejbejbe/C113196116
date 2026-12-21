@@ -1,6 +1,6 @@
 # 🖼️ Python 互動式影像處理與 YOLO 視覺實驗室
 
-* **線上展示網址（Streamlit Community Cloud）**：`https://你的應用程式名稱.streamlit.app/`
+* **線上展示網址（Streamlit Community Cloud）**：`https://5sb9y4dnxpsfcpwbgq5x8c.streamlit.app/`
 
 * **專案儲存庫（GitHub）**：`https://github.com/Jbejbejbejbejbe/C113196116`
 
@@ -96,7 +96,7 @@
 
 ```
 # 1. 複製（Clone）本儲存庫
-git clone https://github.com/你的GitHub帳號/你的倉庫名稱.git
+git clone https://github.com/Jbejbejbejbejbe/C113196116.git
 cd 你的倉庫名稱
 
 # 2. 安裝相依套件
