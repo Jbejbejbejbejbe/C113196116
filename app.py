@@ -59,7 +59,10 @@ def require_upload(uploaded_file, label_msg="請先上傳一張圖片再進行�
     except Exception as e:
         st.error(f"❌ 圖片讀取失敗（可能為不支援的格式）：{e}")
         return None
-
+def show_original_preview(arr: np.ndarray, key_label: str = "原圖預覽", width: int = 240):
+    pil_img = Image.fromarray(np.ascontiguousarray(arr), mode="RGB")
+    st.caption(key_label)
+    st.image(pil_img, width=width)
 st.title("🖼️ 互動式影像處理與 AI 視覺網站")
 st.caption("部署於 Streamlit Community Cloud｜支援結果下載與錯誤提示")
 
@@ -83,6 +86,9 @@ with tab1:
             ["1. RGB 通道", "2. 色彩直方圖", "3. 灰階", "4. 對比度調整 (convertScaleAbs)"],
         )
         arr1 = require_upload(up1)
+        if arr1 is not None:
+        with col_l:
+            show_original_preview(arr1, "上傳原圖", width=220)
         if arr1 is not None:
             if sub == "1. RGB 通道":
                 r, g, b = cv2.split(arr1)
@@ -130,6 +136,9 @@ with tab2:
         sub2 = st.selectbox("選擇濾波", ["1. 高斯模糊", "2. Canny 邊緣偵測", "3. 浮雕"])
         arr2 = require_upload(up2)
         if arr2 is not None:
+        with col_l:
+            show_original_preview(arr2, "上傳原圖", width=220)
+        if arr2 is not None:
             if sub2 == "1. 高斯模糊":
                 n = st.number_input("核心大小 n（n×n，自動轉奇數）", min_value=1, max_value=99, value=5, step=1)
                 k = odd_ksize(n, min_odd=1, max_odd=99)
@@ -169,6 +178,9 @@ with tab3:
         run3 = st.button("開始偵測", type="primary")
     with col_r:
         arr3 = require_upload(up3)
+        if arr3 is not None:
+        with col_l:
+            show_original_preview(arr3, "上傳原圖", width=220)
         if run3 and arr3 is not None:
             if not targets:
                 st.error("❌ 請至少勾選一個類別（人、狗、貓）。")
@@ -213,6 +225,9 @@ with tab4:
         run4 = st.button("偵測並點亮馬桶", type="primary")
     with col_r:
         arr4 = require_upload(up4, "尚未上傳圖片！請先上傳一張有馬桶的圖片。")
+        if arr4 is not None:
+        with col_l:
+            show_original_preview(arr4, "上傳原圖", width=220)
         if run4 and arr4 is not None:
             seg = load_seg_model()
             res = seg.predict(arr4, classes=[61], conf=0.35, verbose=False)[0]
