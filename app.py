@@ -87,8 +87,8 @@ with tab1:
         )
         arr1 = require_upload(up1)
         if arr1 is not None:
-        with col_l:
-            show_original_preview(arr1, "上傳原圖", width=220)
+            with col_l:
+                show_original_preview(arr1, "上傳原圖", width=220)
         if arr1 is not None:
             if sub == "1. RGB 通道":
                 r, g, b = cv2.split(arr1)
@@ -136,8 +136,8 @@ with tab2:
         sub2 = st.selectbox("選擇濾波", ["1. 高斯模糊", "2. Canny 邊緣偵測", "3. 浮雕"])
         arr2 = require_upload(up2)
         if arr2 is not None:
-        with col_l:
-            show_original_preview(arr2, "上傳原圖", width=220)
+            with col_l:
+                show_original_preview(arr2, "上傳原圖", width=220)
         if arr2 is not None:
             if sub2 == "1. 高斯模糊":
                 n = st.number_input("核心大小 n（n×n，自動轉奇數）", min_value=1, max_value=99, value=5, step=1)
@@ -179,8 +179,8 @@ with tab3:
     with col_r:
         arr3 = require_upload(up3)
         if arr3 is not None:
-        with col_l:
-            show_original_preview(arr3, "上傳原圖", width=220)
+            with col_l:
+                show_original_preview(arr3, "上傳原圖", width=220)
         if run3 and arr3 is not None:
             if not targets:
                 st.error("❌ 請至少勾選一個類別（人、狗、貓）。")
@@ -226,8 +226,8 @@ with tab4:
     with col_r:
         arr4 = require_upload(up4, "尚未上傳圖片！請先上傳一張有馬桶的圖片。")
         if arr4 is not None:
-        with col_l:
-            show_original_preview(arr4, "上傳原圖", width=220)
+            with col_l:
+                show_original_preview(arr4, "上傳原圖", width=220)
         if run4 and arr4 is not None:
             seg = load_seg_model()
             res = seg.predict(arr4, classes=[61], conf=0.35, verbose=False)[0]
